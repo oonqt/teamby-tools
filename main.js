@@ -33,7 +33,7 @@ const emby = axios.create({
 app.use(express.json());
 app.use(morgan(IS_DEV ? 'dev' : 'tiny', {
     stream: {
-        write: msg => log.info(msg.trim())
+        write: msg => !msg.includes('/health') && log.info(msg.trim())
     }
 }));
 
