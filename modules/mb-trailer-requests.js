@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { required } from '../env.js';
 
-export const version = "1.0.3";
+export const version = "1.0.4";
 
 export const start = async (ctx) => {
     const { app, log, emby } = ctx;
@@ -27,10 +27,9 @@ export const start = async (ctx) => {
         try {
             if (body.Event === 'system.notificationtest') return res.sendStatus(200);
 
-            if (body.Event !== 'item.rate') return next();
-            if (item.Type !== 'Trailer') return next();
-            if (!item.UserData.IsFavorite) return next();
-    
+            if (body.Event !== 'item.rate') return res.sendStatus(200);
+            if (item.Type !== 'Trailer') return res.sendStatus(200);
+            if (!item.UserData.IsFavorite) return res.sendStatus(200);
             log.info(`Received download request for ${item.Name} (${item.ProductionYear})`);
     
             const tmdbId = item.ProviderIds.Tmdb;
