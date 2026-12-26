@@ -2,18 +2,17 @@ import { qBittorrentClient } from '@robertklep/qbittorrent';
 import ip from 'ip';
 import { required, optional } from '../env.js';
 
-export const version = "1.3.3";
+export const version = "1.3.4";
 
 export const start = (ctx) => {
     const { log, emby } = ctx;
 
     const QBIT_HOST = required('QBIT_HOST');
-    const QBIT_USER = required('QBIT_USER');
-    const QBIT_PASS = required('QBIT_PASS');
+    const QBIT_KEY = required('QBIT_KEY');
     const POLL_INTERVAL = optional('POLL_INTERVAL', 10);
     const LOCAL_SUBNET = required('LOCAL_SUBNET');
     
-    const qbitClient = new qBittorrentClient(QBIT_HOST, QBIT_USER, QBIT_PASS);
+    const qbitClient = new qBittorrentClient(QBIT_HOST, QBIT_KEY);
     
     const isLocalIP = (addr, subnet) => ip.cidrSubnet(subnet).contains(addr) || ip.isLoopback(addr);
     

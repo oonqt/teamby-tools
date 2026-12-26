@@ -19,7 +19,7 @@
     "start": "node ."
   },
   "dependencies": {
-    "@robertklep/qbittorrent": "^1.0.1",
+    "@robertklep/qbittorrent": "^1.2.0",
     "axios": "^1.13.4",
     "compare-versions": "^6.1.1",
     "express": "^5.2.1",
